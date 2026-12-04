@@ -31,7 +31,7 @@ window.NICHOS = {
 
 /* 3) Estados posibles de un proyecto */
 window.ESTADOS = {
-	aprob: ["Aprobado · nota 10", "var(--st-ok)"],
+	aprob: ["Proyecto final", "var(--st-ok)"],
 	uso:   ["En uso", "var(--st-ok)"],
 	live:  ["Online", "var(--st-ok)"],
 	demo:  ["Demo", "var(--st-demo)"],
