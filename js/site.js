@@ -74,10 +74,24 @@
 	}
 
 	/* ---------- Tarjetas de proyecto ---------- */
-	$('#pgrid').innerHTML = PR.map(function (p) {
+	/* Captura real dentro de un navegador (y opcionalmente un celular o una segunda ventana) */
+	function bar(txt, mini) { return '<div class="bbar' + (mini ? ' mini' : '') + '"><i></i><i></i><i></i>' + (txt ? '<span class="burl"><i data-lucide="lock"></i>' + txt + '</span>' : '') + '</div>'; }
+	function shot(p) {
+		var alt = 'Captura: ' + p.t.replace(/"/g, '');
+		var img = function (src, extra) { return '<img src="' + src + '" alt="' + (extra || alt) + '" loading="lazy" decoding="async">'; };
+		if (p.k2 === 'phones') return '<div class="phones"><div class="mphone p1">' + img(p.img) + '</div><div class="mphone p2">' + img(p.img2, '') + '</div></div>';
+		var h = '<div class="device">' + bar(p.dom) + '<div class="shot' + (p.fixed ? ' fixed' : '') + '">' + img(p.img) + '</div></div>';
+		if (p.k2 === 'phone') h += '<div class="dev2 phone">' + img(p.img2, '') + '</div>';
+		if (p.k2 === 'win') h += '<div class="dev2 win">' + bar('', true) + img(p.img2, '') + '</div>';
+		return h;
+	}
+	$('#pgrid').innerHTML = PR.map(function (p, i) {
 		var c = N[p.n[0]].c, st = ST[p.st];
 		return '<article class="pcard' + (p.feat ? ' feat' : '') + '" style="--c:' + c + '" data-n="' + p.n.join(' ') + '">' +
-			'<div class="pvis"><span class="pstatus"><i style="background:' + st[1] + '"></i>' + st[0] + '</span>' + (p.feat ? vis(p.vis).replace('xMidYMid slice', 'xMidYMid meet') : vis(p.vis)) + '</div>' +
+			'<div class="pvis' + (p.img ? ' has-shot' : '') + '"><span class="pstatus"><i style="background:' + st[1] + '"></i>' + st[0] + '</span>' +
+			'<span class="pidx" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '<em>/' + (PR.length < 10 ? '0' : '') + PR.length + '</em></span>' +
+			(p.img ? shot(p) + '<span class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="scan" aria-hidden="true"></span>'
+				: (p.feat ? vis(p.vis).replace('xMidYMid slice', 'xMidYMid meet') : vis(p.vis))) + '</div>' +
 			'<div class="pbody">' +
 				'<p class="ptag">' + p.n.map(function (k) { return N[k].corto; }).join(' · ') + '</p>' +
 				'<h3>' + p.t + '</h3><p class="pdesc">' + p.p + '</p>' +
@@ -216,6 +230,18 @@
 		$$('.bento-card, .pcard').forEach(function (c) {
 			c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); });
 		});
+		/* Captura en 3D: el navegador se inclina siguiendo al cursor */
+		if (!reduced) $$('.pvis.has-shot').forEach(function (v) {
+			v.addEventListener('pointermove', function (e) {
+				var r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+				v.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); v.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+			});
+			v.addEventListener('pointerleave', function () { v.style.setProperty('--ry', '0deg'); v.style.setProperty('--rx', '0deg'); });
+		});
+	} else if (!reduced && 'IntersectionObserver' in window) {
+		/* Pantallas táctiles: la captura se recorre sola cuando la tarjeta está a la vista */
+		var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('autoplay', e.isIntersecting); }); }, { threshold: .6 });
+		$$('.pcard').forEach(function (c) { if ($('.has-shot', c)) io.observe(c); });
 	}
 
 	if (!window.gsap || reduced) return;
