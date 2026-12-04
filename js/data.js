@@ -35,12 +35,13 @@ window.ESTADOS = {
 	uso:   ["En uso", "var(--st-ok)"],
 	live:  ["Online", "var(--st-ok)"],
 	demo:  ["Demo", "var(--st-demo)"],
-	proto: ["Prototipo", "var(--st-proto)"]
+	proto: ["Prototipo", "var(--st-proto)"],
+	proc:  ["En proceso", "var(--st-proto)"]
 };
 
 /* 4) Proyectos. n = servicios (el primero define el color), vis = dibujo de respaldo, img = captura (se desplaza al pasar el mouse),
       dom = texto de la barra del navegador, img2 + k2 = segunda captura ("phone", "win" o "phones"),
-      feat = destacado (ocupa 2 columnas), url = link "Ver online" */
+      feat = tarjeta ancha (ocupa 2 columnas en "Todos"), url = link "Ver online" */
 window.PROYECTOS = [
 	{ n: ["sist", "mant"], feat: true, st: "aprob", vis: "form", img: "img/urquiza.webp", dom: "inscripciones · alumno y bedelía", img2: "img/urquiza_m.webp", k2: "phone",
 	  t: "Sistema de inscripciones para instituto terciario",
@@ -57,6 +58,11 @@ window.PROYECTOS = [
 	  p: "Sitio institucional con área privada para clientes y panel administrador para la consultora.",
 	  r: ["Área de clientes con su documentación", "Panel administrador", "Informes descargables en PDF"],
 	  ch: ["Portal", "Multiusuario"] },
+	{ n: ["web", "sist"], feat: true, st: "live", vis: "portal", img: "img/integral.webp", dom: "consultora integral · inicio", img2: "img/integral_portal.webp", k2: "win",
+	  t: "Sitio + portal de archivos · consultora integral para empresas",
+	  p: "Una consultora de seguridad e higiene, medio ambiente y medicina laboral necesitaba mostrar sus servicios y compartir documentación con cada cliente sin depender del correo.",
+	  r: ["Una página por cada servicio", "Portal de clientes con usuario y clave", "Carga y descarga de archivos por cliente"],
+	  ch: ["Institucional", "Portal", "Online"] },
 	{ n: ["web"], st: "live", vis: "site", img: "img/consultora.webp", dom: "redmarcs.com", url: "https://redmarcs.com",
 	  t: "Sitio de consultora de software",
 	  p: "Sitio comercial publicado, rápido y optimizado para buscadores y para compartir en redes.",
@@ -72,15 +78,15 @@ window.PROYECTOS = [
 	  p: "Propuesta de renovación completa para un estudio de abogados, con blog que el propio estudio puede actualizar.",
 	  r: ["Panel para publicar novedades", "Diseño sobrio y profesional", "Propuesta de mantenimiento mensual"],
 	  ch: ["Profesionales", "Autoadministrable"] },
-	{ n: ["web", "sist"], st: "demo", vis: "cal", img: "img/turnos.webp", dom: "turnos online · landing", img2: "img/landing.webp", k2: "win",
+	{ n: ["web", "sist"], feat: true, st: "demo", vis: "cal", img: "img/turnos.webp", dom: "turnos online · landing", img2: "img/landing.webp", k2: "win",
 	  t: "Turnos online + landings de producto",
 	  p: "Landings para vender un sistema de turnos online y sitios con tienda en la nube para negocios.",
 	  r: ["Mensajes enfocados en conversión", "Llamados a la acción en cada sección", "Listas para campañas"],
 	  ch: ["Turnos", "Ventas"] },
-	{ n: ["lab", "web"], st: "uso", vis: "game2", img: "img/juego_1.webp", img2: "img/juego_2.webp", k2: "phones",
+	{ n: ["lab", "web"], st: "proc", vis: "game2", img: "img/juego_1.webp", img2: "img/juego_2.webp", k2: "phones",
 	  t: "Juego de estudio con ranking online",
 	  p: "Juego web para estudiar un glosario: tarjetas, preguntas y ranking compartido entre compañeros.",
-	  r: ["Ranking online en vivo", "Modos tarjetas y quiz", "Usado por un curso completo"],
+	  r: ["Ranking compartido entre compañeros", "Modos tarjetas, quiz y contra reloj", "Probado con un curso completo"],
 	  ch: ["Educación", "Gamificación"] }
 ];
 

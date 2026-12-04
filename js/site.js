@@ -87,7 +87,7 @@
 	}
 	$('#pgrid').innerHTML = PR.map(function (p, i) {
 		var c = N[p.n[0]].c, st = ST[p.st];
-		return '<article class="pcard' + (p.feat ? ' feat' : '') + '" style="--c:' + c + '" data-n="' + p.n.join(' ') + '">' +
+		return '<article class="pcard' + (p.feat ? ' feat' : '') + '" style="--c:' + c + '" data-n="' + p.n.join(' ') + '" data-i="' + i + '"' + (p.feat ? ' data-wide' : '') + '>' +
 			'<div class="pvis' + (p.img ? ' has-shot' : '') + '"><span class="pstatus"><i style="background:' + st[1] + '"></i>' + st[0] + '</span>' +
 			'<span class="pidx" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '<em>/' + (PR.length < 10 ? '0' : '') + PR.length + '</em></span>' +
 			(p.img ? shot(p) + '<span class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="scan" aria-hidden="true"></span>'
@@ -97,9 +97,77 @@
 				'<h3>' + p.t + '</h3><p class="pdesc">' + p.p + '</p>' +
 				'<ul class="pres">' + p.r.map(function (x) { return '<li><i data-lucide="check"></i><span>' + x + '</span></li>'; }).join('') + '</ul>' +
 				'<div class="pfoot"><div class="pchips">' + p.ch.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
-				(p.url ? '<a class="plink" href="' + p.url + '" target="_blank" rel="noopener">Ver online <i data-lucide="arrow-up-right"></i></a>' : '') +
+				'<div class="pacts">' + (p.img ? '<button type="button" class="pcase" data-case="' + i + '">Ver caso <i data-lucide="maximize-2"></i></button>' : '') +
+				(p.url ? '<a class="plink" href="' + p.url + '" target="_blank" rel="noopener">Online <i data-lucide="arrow-up-right"></i></a>' : '') + '</div>' +
 			'</div></div></article>';
 	}).join('');
+
+	/* ---------- Caso ampliado (modal con galería navegable) ---------- */
+	document.body.insertAdjacentHTML('beforeend',
+		'<dialog class="case" id="case" aria-labelledby="case-t"><div class="case-in">' +
+			'<button type="button" class="case-x" aria-label="Cerrar"><i data-lucide="x"></i></button>' +
+			'<div class="case-view"><div class="case-frame"><div class="case-bar"></div><div class="case-scroll" tabindex="0" aria-label="Captura, se puede desplazar"><img alt=""></div></div>' +
+				'<div class="case-thumbs" aria-label="Capturas"></div><p class="case-hint"><i data-lucide="mouse"></i> Desplazá la captura para recorrer la pantalla</p></div>' +
+			'<div class="case-info"><div class="case-meta"><span class="case-n mono"></span><span class="case-st"></span></div>' +
+				'<p class="ptag case-tag"></p><h2 id="case-t"></h2>' +
+				'<h3 class="case-h">El desafío</h3><p class="case-p"></p>' +
+				'<h3 class="case-h">Qué resolví</h3><ul class="pres case-r"></ul><div class="pchips case-ch"></div>' +
+				'<div class="case-cta"><a href="#contacto" class="btn-x btn-accent btn-sm case-go">Quiero algo así <i data-lucide="arrow-right"></i></a><a class="btn-x btn-ghost btn-sm case-url" target="_blank" rel="noopener">Ver online <i data-lucide="arrow-up-right"></i></a></div>' +
+				'<div class="case-nav"><button type="button" class="case-prev" aria-label="Proyecto anterior"><i data-lucide="arrow-left"></i></button><span class="mono">Más proyectos</span><button type="button" class="case-next" aria-label="Proyecto siguiente"><i data-lucide="arrow-right"></i></button></div>' +
+			'</div></div></dialog>');
+	var dlg = $('#case'), cur = 0, lastFocus = null;
+	function caseShots(p) {
+		var a = [{ src: p.img, phone: p.k2 === 'phones', bar: p.dom }];
+		if (p.img2) a.push({ src: p.img2, phone: p.k2 === 'phone' || p.k2 === 'phones', bar: 'vista secundaria' });
+		return a;
+	}
+	function showShot(p, k) {
+		var sh = caseShots(p)[k], img = $('.case-scroll img', dlg);
+		$('.case-frame', dlg).classList.toggle('is-phone', !!sh.phone);
+		$('.case-bar', dlg).innerHTML = sh.phone ? '' : bar(sh.bar || p.dom);
+		img.src = sh.src; img.alt = 'Captura ' + (k + 1) + ': ' + p.t.replace(/"/g, '');
+		$('.case-scroll', dlg).scrollTop = 0;
+		$$('.case-thumbs button', dlg).forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === k)); });
+		if (window.lucide) lucide.createIcons();
+	}
+	function openCase(i) {
+		cur = (i + PR.length) % PR.length;
+		var p = PR[cur], st = ST[p.st];
+		dlg.style.setProperty('--c', N[p.n[0]].c);
+		$('.case-n', dlg).innerHTML = (cur < 9 ? '0' : '') + (cur + 1) + '<em>/' + (PR.length < 10 ? '0' : '') + PR.length + '</em>';
+		$('.case-st', dlg).innerHTML = '<i style="background:' + st[1] + '"></i>' + st[0];
+		$('.case-tag', dlg).textContent = p.n.map(function (k) { return N[k].corto; }).join(' · ');
+		$('#case-t').textContent = p.t;
+		$('.case-p', dlg).textContent = p.p;
+		$('.case-r', dlg).innerHTML = p.r.map(function (x) { return '<li><i data-lucide="check"></i><span>' + x + '</span></li>'; }).join('');
+		$('.case-ch', dlg).innerHTML = p.ch.map(function (x) { return '<span>' + x + '</span>'; }).join('');
+		var u = $('.case-url', dlg); u.hidden = !p.url; if (p.url) u.href = p.url;
+		var shots = caseShots(p);
+		$('.case-thumbs', dlg).innerHTML = shots.length > 1 ? shots.map(function (sh, k) { return '<button type="button" class="' + (sh.phone ? 'ph' : '') + '" aria-label="Ver captura ' + (k + 1) + '"><img src="' + sh.src + '" alt=""></button>'; }).join('') : '';
+		$('.case-hint', dlg).hidden = !!shots[0].phone || !!p.fixed;
+		showShot(p, 0);
+		if (!dlg.open) { lastFocus = document.activeElement; dlg.showModal(); document.documentElement.classList.add('case-open'); }
+	}
+	function closeCase() { if (dlg.open) dlg.close(); }
+	dlg.addEventListener('close', function () { document.documentElement.classList.remove('case-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+	dlg.addEventListener('click', function (e) {
+		if (e.target === dlg || e.target.closest('.case-x')) return closeCase();
+		if (e.target.closest('.case-prev')) return openCase(cur - 1);
+		if (e.target.closest('.case-next')) return openCase(cur + 1);
+		if (e.target.closest('.case-go')) return closeCase();
+		var t = e.target.closest('.case-thumbs button');
+		if (t) showShot(PR[cur], $$('.case-thumbs button', dlg).indexOf(t));
+	});
+	dlg.addEventListener('keydown', function (e) {
+		if (e.target.closest('.case-scroll')) return;
+		if (e.key === 'ArrowRight') openCase(cur + 1);
+		if (e.key === 'ArrowLeft') openCase(cur - 1);
+	});
+	$('#pgrid').addEventListener('click', function (e) {
+		var b = e.target.closest('.pcase'), v = e.target.closest('.pvis.has-shot');
+		if (b) openCase(+b.dataset.case);
+		else if (v) openCase(+v.closest('.pcard').dataset.i);
+	});
 
 	/* ---------- Pasos ---------- */
 	$('#steps').innerHTML = PASOS.map(function (s, i) {
@@ -141,8 +209,8 @@
 		cards.forEach(function (c) {
 			var show = k === 'all' || c.dataset.n.split(' ').indexOf(k) > -1;
 			c.hidden = !show;
-			// el destacado ocupa 2 columnas solo en "Todos" (así la grilla cierra pareja)
-			c.classList.toggle('feat', show && k === 'all' && c.dataset.n === 'sist mant');
+			// las tarjetas anchas ocupan 2 columnas solo en "Todos" (así la grilla cierra pareja)
+			c.classList.toggle('feat', show && k === 'all' && c.hasAttribute('data-wide'));
 			if (show) vis.push(c);
 		});
 		$('#filter-status').textContent = vis.length + ' proyectos' + (k === 'all' ? '' : ' de ' + N[k].corto);
