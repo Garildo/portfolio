@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Enzo Gerino · Sistemas a medida, automatización y sitios web</title>
+	<meta name="description" content="Desarrollador de software freelance: sistemas a medida, automatización de reportes y tableros, mantenimiento de sistemas existentes y sitios web para negocios.">
+	<meta name="theme-color" content="#0B1220">
+	<meta name="color-scheme" content="dark light">
+	<script>
+		(function () {
+			var q = new URLSearchParams(location.search).get('tema');
+			var t = q === 'claro' ? 'light' : q === 'oscuro' ? 'dark' : null;
+			try { t = t || localStorage.getItem('tema'); } catch (e) {}
+			t = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+			document.documentElement.setAttribute('data-theme', t);
+		})();
+	</script>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1020'/%3E%3Cpath d='M20 22l-10 10 10 10M44 22l10 10-10 10M36 16l-8 32' stroke='%233B82F6' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="vendor/porto/css/bootstrap.css">
+	<link rel="stylesheet" href="vendor/porto/style.css">
+	<link rel="stylesheet" href="vendor/porto/css/responsive.css">
+	<link rel="stylesheet" href="css/site.css">
+</head>
+
+<!-- no-transition: apaga la transición de página de Porto (animsition), que sin animate.css bloquea los links del menú -->
+<body class="stretched no-transition">
+
+<a class="skip-link" href="#content-root">Saltar al contenido</a>
+
+<div id="wrapper" class="clearfix">
+
+	<header id="header" class="transparent-header dark" data-sticky-class="not-dark">
+		<div id="header-wrap">
+			<div class="container clearfix">
+				<div id="primary-menu-trigger" role="button" tabindex="0" aria-label="Abrir menú"><i data-lucide="menu"></i></div>
+
+				<div id="logo">
+					<a href="#top" class="brand" aria-label="Inicio">
+						<span class="brand-mark" data-ini>EG</span>
+						<span class="brand-text"><strong data-nombre>Enzo Gerino</strong><small>Desarrollo de software</small></span>
+					</a>
+				</div>
+
+				<nav id="primary-menu" aria-label="Principal">
+					<ul>
+						<li><a href="#servicios"><div>Servicios</div></a></li>
+						<li><a href="#proyectos"><div>Proyectos</div></a></li>
+						<li><a href="#proceso"><div>Cómo trabajo</div></a></li>
+						<li><a href="#sobre-mi"><div>Sobre mí</div></a></li>
+						<li class="menu-theme"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar a tema claro"><i data-lucide="sun" class="ic-sun"></i><i data-lucide="moon" class="ic-moon"></i><span class="theme-label">Tema</span></button></li>
+						<li class="menu-cta"><a href="#contacto"><div>Hablemos</div></a></li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</header>
+
+	<main id="content-root">
+
+		<!-- ================= HERO ================= -->
+		<section id="top" class="hero">
+			<div class="hero-bg" aria-hidden="true">
+				<div class="hero-grid"></div>
+				<div class="hero-glow glow-a"></div>
+				<div class="hero-glow glow-b"></div>
+				<canvas class="net-canvas" data-net></canvas>
+				<div class="spotlight" data-spotlight></div>
+			</div>
+
+			<div class="container hero-inner">
+				<div class="hero-copy">
+					<p class="eyebrow" data-hero><span class="dot"></span> Disponible para nuevos proyectos · remoto</p>
+					<h1 data-split>Convierto procesos manuales en <span class="grad-text">sistemas que trabajan solos.</span></h1>
+					<p class="lead" data-hero>Sistemas a medida, tableros que se actualizan solos, mantenimiento de software existente y sitios web para negocios. Soluciones pensadas para tu operación, no plantillas genéricas.</p>
+					<div class="hero-actions" data-hero>
+						<a href="#proyectos" class="btn-x btn-accent" data-magnetic>Ver proyectos <i data-lucide="arrow-down-right"></i></a>
+						<a href="#contacto" class="btn-x btn-ghost">Contame tu proyecto</a>
+					</div>
+					<ul class="hero-trust" data-hero>
+						<li><i data-lucide="graduation-cap"></i> Técnico Superior en Desarrollo de Software</li>
+						<li><i data-lucide="file-check-2"></i> Documentación en cada entrega</li>
+						<li><i data-lucide="map-pin"></i> <span data-ciudad>Rosario, Argentina</span></li>
+					</ul>
+				</div>
+
+				<!-- Visual: tablero + pipeline (diagrama propio) -->
+				<div class="hero-visual" data-hero-visual data-tilt aria-hidden="true">
+					<div class="dash glass">
+						<div class="dash-top"><i></i><i></i><i></i><span>tablero · hoy</span></div>
+						<div class="dash-kpis">
+							<div><small>Registros procesados</small><b data-ticker="18452">18.452</b><em>▲ automático</em></div>
+							<div><small>Tiempo del reporte</small><b>2 min</b><em>antes 3 h</em></div>
+							<div><small>Cargas manuales</small><b>0</b><em>▼ 100%</em></div>
+						</div>
+						<svg class="dash-chart" viewBox="0 0 360 140" preserveAspectRatio="none">
+							<defs>
+								<linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="hg-0"/><stop offset="1" class="hg-1"/></linearGradient>
+							</defs>
+							<g class="dash-bars"></g>
+							<path class="area" d="M0 110 L40 92 L80 98 L120 70 L160 78 L200 50 L240 58 L280 32 L320 38 L360 18 L360 140 L0 140Z" fill="url(#hg)"/>
+							<path class="line" d="M0 110 L40 92 L80 98 L120 70 L160 78 L200 50 L240 58 L280 32 L320 38 L360 18" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+						</svg>
+					</div>
+
+					<div class="flow-card glass">
+						<p class="flow-title"><i data-lucide="workflow"></i> Proceso automático</p>
+						<svg viewBox="0 0 280 92" class="flow-svg">
+							<g class="flow-src">
+								<rect x="4" y="4" width="66" height="22" rx="6"/><text x="37" y="19">Excel</text>
+								<rect x="4" y="35" width="66" height="22" rx="6"/><text x="37" y="50">Sistema</text>
+								<rect x="4" y="66" width="66" height="22" rx="6"/><text x="37" y="81">Formularios</text>
+							</g>
+							<path class="flow-line" d="M70 15 C104 15 104 46 122 46 M70 46 L122 46 M70 77 C104 77 104 46 122 46"/>
+							<circle cx="142" cy="46" r="19" class="flow-hub"/>
+							<text x="142" y="50" class="flow-hub-t">auto</text>
+							<path class="flow-line" d="M161 46 L196 46"/>
+							<rect x="196" y="16" width="80" height="60" rx="10" class="flow-out"/>
+							<text x="236" y="43" class="flow-out-t">Tablero</text>
+							<text x="236" y="59" class="flow-out-s">+ informe</text>
+						</svg>
+					</div>
+
+					<div class="float-chip glass"><i data-lucide="refresh-cw"></i> Reporte actualizado solo</div>
+				</div>
+			</div>
+			<a href="#servicios" class="scroll-cue" aria-label="Seguir bajando"><span></span></a>
+		</section>
+
+
+		<!-- ================= SERVICIOS (bento) ================= -->
+		<section id="servicios" class="sec">
+			<div class="container">
+				<div class="sec-head" data-reveal>
+					<p class="eyebrow"><span class="mono">01</span> Servicios</p>
+					<h2>Cuatro formas de <span class="hl-text">ahorrarte tiempo</span></h2>
+					<p class="sub">Me especializo en problemas concretos de empresas y emprendedores. Tocá un servicio para ver sus proyectos.</p>
+				</div>
+				<div class="bento" id="bento" data-stagger></div>
+			</div>
+		</section>
+
+		<!-- ================= PROYECTOS ================= -->
+		<section id="proyectos" class="sec sec-alt">
+			<div class="container">
+				<div class="sec-head sec-head-split" data-reveal>
+					<div>
+						<p class="eyebrow"><span class="mono">02</span> Proyectos</p>
+						<h2>Trabajo real, <span class="hl-text">problemas reales</span></h2>
+					</div>
+					<p class="sub">Cada proyecto arrancó con un problema concreto. Algunos nombres y datos están anonimizados por confidencialidad.</p>
+				</div>
+				<div class="filters" role="toolbar" aria-label="Filtrar proyectos" id="filters" data-reveal></div>
+				<p class="sr-only" aria-live="polite" id="filter-status"></p>
+				<div class="pgrid" id="pgrid"></div>
+			</div>
+		</section>
+
+		<!-- ================= STATEMENT + DATOS ================= -->
+		<section class="statement">
+			<div class="hero-grid" aria-hidden="true"></div>
+			<div class="container">
+				<p class="statement-text" data-scrub-words>No hago software para lucirme. Lo hago para que tu equipo trabaje menos y decida mejor.</p>
+				<ul class="stats">
+					<li><strong data-count-proj>0</strong><span>proyectos en este portfolio</span></li>
+					<li><strong data-count-live>0</strong><span>online o en uso real</span></li>
+					<li><strong data-count="4">4</strong><span>líneas de servicio</span></li>
+					<li><strong data-count="10">10</strong><span>nota del proyecto final</span></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- ================= PROCESO (ruta estática: se ve completa, se anima al entrar) ================= -->
+		<section id="proceso" class="sec process">
+			<div class="container">
+				<div class="sec-head" data-reveal>
+					<p class="eyebrow"><span class="mono">03</span> Cómo trabajo</p>
+					<h2>Claro desde <span class="hl-text">el primer día</span></h2>
+					<p class="sub">Cinco pasos, sin sorpresas: sabés qué se entrega, cuándo y cuánto cuesta.</p>
+				</div>
+				<div class="route" data-route>
+					<div class="route-line" aria-hidden="true"><span></span></div>
+					<ol class="route-steps" id="steps"></ol>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= SOBRE MÍ ================= -->
+		<section id="sobre-mi" class="sec">
+			<div class="container about">
+				<div class="about-card glass" data-reveal>
+					<div class="avatar" data-ini>EG</div>
+					<h3 data-nombre>Enzo Gerino</h3>
+					<p class="role">Técnico Superior en Desarrollo de Software</p>
+					<ul class="facts">
+						<li><i data-lucide="map-pin"></i><span><span data-ciudad>Rosario, Argentina</span> · trabajo remoto</span></li>
+						<li><i data-lucide="award"></i><span>Proyecto final aprobado con nota 10</span></li>
+						<li><i data-lucide="briefcase"></i><span>+18 años en operaciones, análisis de datos y liderazgo de equipos</span></li>
+						<li><i data-lucide="badge-check"></i><span>Certificado Full Stack y Tester QA Automation</span></li>
+						<li><i data-lucide="book-open-check"></i><span>Manual de usuario en cada entrega</span></li>
+					</ul>
+				</div>
+				<div data-reveal>
+					<p class="eyebrow"><span class="mono">04</span> Sobre mí</p>
+					<p class="quote">Trabajo en operaciones todos los días, así que conozco el problema desde adentro: <em>las horas que se van en planillas, copias y reportes.</em></p>
+					<p class="sub">Me recibí de Técnico Superior en Desarrollo de Software con un sistema real como proyecto final, que extendí respetando la arquitectura que ya tenía. Antes de programar pasé por análisis de datos, logística, backoffice y liderazgo de equipos, optimizando procesos en cada área. Combino desarrollo, análisis de datos y diseño, y entrego cada proyecto con pruebas, documentación y guía de uso.</p>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<!-- ================= CONTACTO / FOOTER ================= -->
+	<footer id="footer" class="x-footer">
+		<div class="container">
+			<div id="contacto" class="contact" data-reveal>
+				<div class="contact-glow" aria-hidden="true"></div>
+				<p class="eyebrow"><span class="mono">05</span> Contacto</p>
+				<h2>¿Qué proceso te gustaría <span class="grad-text">dejar de hacer a mano?</span></h2>
+				<p class="sub">Contame en dos líneas qué necesitás y te respondo con una propuesta concreta: alcance, plazos y precio.</p>
+				<div class="contact-actions" id="contact-actions"></div>
+			</div>
+		</div>
+		<div id="copyrights">
+			<div class="container">
+				<span id="copy">© 2026</span>
+				<span>Sistemas a medida · Automatización · Sitios web</span>
+			</div>
+		</div>
+	</footer>
+
+</div>
+
+<div id="gotoTop" aria-label="Volver arriba"><i data-lucide="arrow-up"></i></div>
+
+<script src="vendor/porto/js/jquery.js"></script>
+<script src="vendor/porto/js/plugins.js"></script>
+<script src="vendor/porto/js/functions.js"></script>
+<script src="vendor/lucide/lucide.min.js"></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
